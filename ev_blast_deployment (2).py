@@ -44,11 +44,12 @@ df = pd.DataFrame({
 })
 
 if st.button("Predict Battery Health"):
-    # Encode categorical columns matching the first script's logic
-    for col in encoder:
-        df[col] = encoder[col].transform(df[col])
 
-    
+    for col in encoder:
+        
+        if col in df.columns:
+            df[col] = encoder[col].transform(df[col])
+
     prediction = model.predict(df)
     st.success(f"Predicted Battery Health: {prediction[0]:.2f}")
 
