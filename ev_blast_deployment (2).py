@@ -19,7 +19,7 @@ model = joblib.load("EV blast.pkl")
 encoder = joblib.load("label_encoder (2).pkl")
 
 # Title
-st.title("EV Blast Prediction")
+st.title("EV Prediction")
 
 # Input fields
 Battery_Type = st.selectbox("Battery_Type",encoder["Battery_Type"].classes_)
@@ -49,7 +49,7 @@ if st.button("Predict Battery Health"):
         if col in df.columns:
             df[col] = encoder[col].transform(df[col])
 
-    # 2. Make the prediction
+    # Make the prediction
     prediction = model.predict(df)
     predicted_class = encoder["Battery_Health"].inverse_transform([int(prediction[0])])
     st.success(f"Predicted Battery Health: {predicted_class[0]}")
