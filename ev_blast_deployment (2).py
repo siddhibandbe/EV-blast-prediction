@@ -43,22 +43,14 @@ df = pd.DataFrame({
     "Battery_Maintenance": [Battery_Maintenance],
 })
 
-# Prediction
-if st.button("Predict EV Blast"):
-    # Encode categorical columns
-    for col in df.columns:
-        if col in encoder:
-            df[col] = encoder[col].transform(df[col])
+if st.button("Predict Battery Health"):
+    # Encode categorical columns matching the first script's logic
+    for col in encoder:
+        df[col] = encoder[col].transform(df[col])
 
-    # Display encoded data
-    st.write("Input Data")
-    st.write(df)
-
-    # Prediction
+    
     prediction = model.predict(df)
+    st.success(f"Predicted Battery Health: {prediction[0]:.2f}")
 
-    if prediction == 0:
-        st.success(f"No EV Blast: {prediction[0]:,.2f}")
-    else:
-        st.error("EV Blast Detected")
+
 
